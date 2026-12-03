@@ -1,0 +1,5 @@
+,entrada,upscaling,filtros,acurácia teste,melhor val,épocas,tempo treino (min)
+A_original,32x32,nenhum,clahe+unsharp,0.7866,0.789,15,2.4
+B_bicubico,96x96,bicubico,clahe+unsharp,0.94,0.938,15,6.5
+C_espcn,96x96,espcn,clahe+unsharp,0.9344,0.9315,15,6.3
+C_espcn_semfiltro,96x96,espcn,nenhum,0.9386,0.9365,15,6.6

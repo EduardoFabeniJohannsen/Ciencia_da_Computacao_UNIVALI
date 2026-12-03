@@ -1,0 +1,4 @@
+método,PSNR (dB),SSIM,ms/imagem,tempo estimado p/ 30000 imgs (min)
+bicubico,22.88,0.7692,0.077,0.0
+espcn,22.35,0.7327,1.425,0.7
+fsrcnn,22.42,0.7391,2.284,1.1

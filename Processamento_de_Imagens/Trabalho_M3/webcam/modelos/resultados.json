@@ -1,0 +1,131 @@
+{
+  "melhor": "B_bicubico",
+  "variantes": {
+    "A_original": {
+      "entrada": "32x32",
+      "upscaling": "nenhum",
+      "filtros": "clahe+unsharp",
+      "acurácia teste": 0.7866,
+      "melhor val": 0.789,
+      "épocas": 15,
+      "tempo treino (min)": 2.4
+    },
+    "B_bicubico": {
+      "entrada": "96x96",
+      "upscaling": "bicubico",
+      "filtros": "clahe+unsharp",
+      "acurácia teste": 0.94,
+      "melhor val": 0.938,
+      "épocas": 15,
+      "tempo treino (min)": 6.5
+    },
+    "C_espcn": {
+      "entrada": "96x96",
+      "upscaling": "espcn",
+      "filtros": "clahe+unsharp",
+      "acurácia teste": 0.9344,
+      "melhor val": 0.9315,
+      "épocas": 15,
+      "tempo treino (min)": 6.3
+    },
+    "C_espcn_semfiltro": {
+      "entrada": "96x96",
+      "upscaling": "espcn",
+      "filtros": "nenhum",
+      "acurácia teste": 0.9386,
+      "melhor val": 0.9365,
+      "épocas": 15,
+      "tempo treino (min)": 6.6
+    },
+    "B_robusto": {
+      "entrada": "32x32 (upscaling bicúbico interno para 96x96)",
+      "upscaling": "bicubico (interno)",
+      "filtros": "nenhum",
+      "acurácia teste": 0.9573,
+      "melhor val": 0.9634,
+      "épocas": 23,
+      "tempo treino (min)": 23.1
+    }
+  },
+  "config_variantes": {
+    "A_original": {
+      "metodo": "nenhum",
+      "etapas": [
+        "clahe",
+        "unsharp"
+      ],
+      "treino": "A_original_treino_n20000_x3_clahe-unsharp.npy",
+      "teste": "A_original_teste_n10000_x3_clahe-unsharp.npy"
+    },
+    "B_bicubico": {
+      "metodo": "bicubico",
+      "etapas": [
+        "clahe",
+        "unsharp"
+      ],
+      "treino": "B_bicubico_treino_n20000_x3_clahe-unsharp.npy",
+      "teste": "B_bicubico_teste_n10000_x3_clahe-unsharp.npy"
+    },
+    "C_espcn": {
+      "metodo": "espcn",
+      "etapas": [
+        "clahe",
+        "unsharp"
+      ],
+      "treino": "C_espcn_treino_n20000_x3_clahe-unsharp.npy",
+      "teste": "C_espcn_teste_n10000_x3_clahe-unsharp.npy"
+    },
+    "C_espcn_semfiltro": {
+      "metodo": "espcn",
+      "etapas": [],
+      "treino": "C_espcn_treino_n20000_x3_semfiltro.npy",
+      "teste": "C_espcn_teste_n10000_x3_semfiltro.npy"
+    },
+    "B_robusto": {
+      "metodo": "nenhum",
+      "etapas": [],
+      "treino": "CIFAR-10 completo (45.000)",
+      "teste": "CIFAR-10 (10.000)"
+    }
+  },
+  "config": {
+    "seed": 42,
+    "escala": 3,
+    "tam_orig": 32,
+    "tam_up": 96,
+    "n_treino": 20000,
+    "n_teste": 10000,
+    "preproc": [
+      "clahe",
+      "unsharp"
+    ],
+    "metodo_sr": "espcn",
+    "classes": [
+      "avião",
+      "automóvel",
+      "pássaro",
+      "gato",
+      "cervo",
+      "cachorro",
+      "sapo",
+      "cavalo",
+      "navio",
+      "caminhão"
+    ],
+    "arquivos": {
+      "A_original": {
+        "treino": "A_original_treino_n20000_x3_clahe-unsharp.npy",
+        "teste": "A_original_teste_n10000_x3_clahe-unsharp.npy"
+      },
+      "B_bicubico": {
+        "treino": "B_bicubico_treino_n20000_x3_clahe-unsharp.npy",
+        "teste": "B_bicubico_teste_n10000_x3_clahe-unsharp.npy"
+      },
+      "C_espcn": {
+        "treino": "C_espcn_treino_n20000_x3_clahe-unsharp.npy",
+        "teste": "C_espcn_teste_n10000_x3_clahe-unsharp.npy"
+      }
+    }
+  },
+  "webcam": "B_robusto"
+}

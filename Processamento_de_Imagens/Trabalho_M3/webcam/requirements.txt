@@ -1,0 +1,4 @@
+# Use a MESMA versão do TensorFlow do Colab (veja no Notebook 2: tf.__version__)
+tensorflow>=2.16
+opencv-contrib-python
+numpy

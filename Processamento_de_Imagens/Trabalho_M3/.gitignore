@@ -1,0 +1,4 @@
+# Ambiente e arquivos gerados ao rodar a webcam
+.venv/
+__pycache__/
+webcam/webcam_log.txt
