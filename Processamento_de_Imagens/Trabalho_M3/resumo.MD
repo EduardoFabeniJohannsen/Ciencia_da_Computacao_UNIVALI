@@ -4,10 +4,13 @@ Professor: Felipe Viel
 Autores: Eduardo F. Johannsen, Kauan D. Leal e Thiago Y. H. Pacheco
 Entrega: 07/12/2026
 
+## Repositório
+[github.com/EduardoFabeniJohannsen/Ciencia_da_Computacao_UNIVALI – Trabalho_M3](https://github.com/EduardoFabeniJohannsen/Ciencia_da_Computacao_UNIVALI/tree/main/Processamento_de_Imagens/Trabalho_M3)
+
 ## Links do Colab
-- Notebook 1: [colar link]
-- Notebook 2: [colar link]
-- Notebook 3: [colar link]
+- [Notebook 1 – Dados, pré-processamento e upscaling](https://colab.research.google.com/drive/1GY3_Wn4FnlhvuwRUdbPHhoBM07PpIEHv?usp=sharing)
+- [Notebook 2 – Treino, avaliação e inferência](https://colab.research.google.com/drive/1-szk27dVfb0cb5rWA04isq5ZG1-4BktX?usp=sharing)
+- [Notebook 3 – Modelo para a webcam](https://colab.research.google.com/drive/1zZmjY_R-cE-erPzE4OdkbLmovIJuB0oq?usp=sharing)
 
 ## Objetivo
 
@@ -26,7 +29,7 @@ Foram comparadas três versões do dataset, treinadas com **a mesma rede e os me
 ```
 Trabalho_M3/
 ├── resumo.MD                          este arquivo
-├── Relatorio_Projeto_Final_M3.docx    relatório (exportar em PDF para a entrega)
+├── Relatorio_Projeto_Final_M3.pdf     relatório final
 ├── notebooks/
 │   ├── M3_01_dados_preprocessamento_upscaling.ipynb   dados, filtros, upscaling e cache
 │   ├── M3_02_treino_avaliacao.ipynb                   treino A/B/C, avaliação e inferência
@@ -77,11 +80,23 @@ imagem 32×32 → upscaling ×3 (96×96) → CLAHE (canal L do LAB) → unsharp 
 | ESPCN | 22,35 | 0,733 | 1,43 ms |
 | FSRCNN | 22,42 | 0,739 | 2,28 ms |
 
+### Teste de estresse (imagens de teste modificadas para simular a webcam)
+
+| Condição | B_bicubico | B_robusto |
+|---|---|---|
+| original | 94,00% | 95,73% |
+| objeto ocupando 70% | 79,77% | **90,28%** |
+| objeto ocupando 50% | 40,21% | **64,11%** |
+| escuro (brilho × 0,5) | 93,23% | 94,58% |
+| lavado (contraste ÷ 2) | 92,41% | 94,54% |
+
 ## Conclusões
 
 - **Upscaling:** +15 pontos de acurácia (78,66% → 94,00%). O ganho vem do **tamanho** da entrada, adequado a uma rede pré-treinada em imagens grandes.
 - **Bicúbico × ESPCN:** empataram na classificação (diferença de 0,56 ponto, dentro da margem de erro de ±0,47). O bicúbico também teve PSNR e SSIM maiores e é cerca de 18 vezes mais rápido. As redes de super-resolução foram treinadas em fotos de alta qualidade, e o CIFAR-10 já nasce pequeno e comprimido.
 - **Filtros (CLAHE + unsharp):** sem efeito mensurável. Sem eles, o ESPCN fez 93,86%, contra 93,44% com eles.
+- **Classes:** a maior confusão é gato × cachorro (10% dos gatos viram cachorro no B_bicubico). O upscaling mais ajudou em pássaro (+26,3 pontos), gato (+25,7) e cervo (+21,1).
+- **Objeto pequeno:** é o ponto fraco. Com o objeto ocupando metade da imagem, o B_bicubico cai para 40%. O B_robusto, treinado com zoom para fora, mantém 64%.
 - **Webcam:** o modelo acerta melhor com o objeto grande no quadrado, de lado e com fundo simples. Objeto pequeno sobre fundo liso é confundido com avião ou navio, porque no CIFAR-10 fundo liso costuma ser céu ou mar.
 
 ## Como rodar
@@ -113,7 +128,5 @@ imagem 32×32 → upscaling ×3 (96×96) → CLAHE (canal L do LAB) → unsharp 
 
 ## Observações
 
-- Os notebooks desta pasta são a versão **sem as saídas**. As versões executadas, com gráficos e resultados, estão no Google Drive, em `Colab Notebooks`.
+- Os notebooks desta pasta são as versões executadas, com todas as saídas e gráficos.
 - Os modelos `.keras` têm cerca de 47 MB cada, abaixo do limite de 100 MB por arquivo do GitHub.
-- As figuras do Notebook 3 (`10_aumento_dados.png`, `11_teste_estresse.png`, `12_condicoes_estresse.png`) e a `tabela_estresse.csv` estão só no Drive (`PDI_M3/figuras`). Baixe e coloque em `figuras/`.
-- Faltam no relatório: os valores do teste de estresse (`tabela_estresse.csv`, gerada no Notebook 3, que está no Drive), as classes mais confundidas (Figura 7), o link do GitHub e as figuras.
