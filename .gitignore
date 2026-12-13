@@ -1,0 +1,43 @@
+# =====================================================================
+# .gitignore - Ciência da Computação UNIVALI
+# =====================================================================
+
+# ===== Python =====
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ===== Binários e builds =====
+*.exe
+*.o
+*.out
+*.class
+build/
+nbproject/private/
+
+# ===== Editores e sistema =====
+*.swp
+*.swo
+~$*
+.DS_Store
+Thumbs.db
+
+# ===== Saídas geradas ao rodar os programas =====
+
+# SO - Trabalho M1: binários compilados e arquivos criados pelo servidor
+Sistemas_Operacionais_1/Trabalho_M1/cliente
+Sistemas_Operacionais_1/Trabalho_M1/servidor
+Sistemas_Operacionais_1/Trabalho_M1/teste
+Sistemas_Operacionais_1/Trabalho_M1/banco.txt
+Sistemas_Operacionais_1/Trabalho_M1/log.txt
+Sistemas_Operacionais_1/Trabalho_M1/temp.txt
+
+# SO - Atividade Avaliativa M3: binário compilado no Linux/WSL
+Sistemas_Operacionais_1/Atividade_Avaliativa_M3/sistema
+
+# PDI - Trabalho M3: capturas novas da webcam e log
+# (as capturas e os modelos .keras que já estão no git continuam versionados)
+Processamento_de_Imagens/Trabalho_M3/webcam/capturas/
+Processamento_de_Imagens/Trabalho_M3/webcam/webcam_log.txt

@@ -55,4 +55,4 @@ Cada seção depende apenas das funções definidas na seção "Códigos base" e
 ## Observações importantes
 
 - Nenhuma operação pontual ou filtro pedido no enunciado usa função pronta de biblioteca — apenas NumPy/OpenCV para leitura, conversão de cor e exibição, conforme as regras do trabalho.
-- As seções 5, 6 e 7 reaproveolvem a função `convolucao_2d` (convolução espacial manual), então rodá-las fora de ordem pode gerar erro de `NameError` se a célula de definição ainda não tiver sido executada.
+- As seções 5, 6 e 7 reaproveitam a função `convolucao_2d` (convolução espacial manual), então rodá-las fora de ordem pode gerar erro de `NameError` se a célula de definição ainda não tiver sido executada.

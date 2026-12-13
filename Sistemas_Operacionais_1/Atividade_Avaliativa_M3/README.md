@@ -1,5 +1,5 @@
 Link GitHub:
-https://github.com/EduardoFabeniJohannsen/Ciencia_da_Computacao_UNIVALI/tree/main/Sistemas_Operacionais-SEG/Atividade_avaliativa_M3
+https://github.com/EduardoFabeniJohannsen/Ciencia_da_Computacao_UNIVALI/tree/main/Sistemas_Operacionais_1/Atividade_Avaliativa_M3
 
 # MiniFileSystem
 
